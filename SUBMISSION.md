@@ -2,8 +2,8 @@
 
 - **Live app:** https://ajaia-docs-one-beta.vercel.app
 - **Source code:** https://github.com/dmpapageo/ajaia-docs
-- **Walkthrough video:** [VIDEO LINK]
-- **Drive folder:** [DRIVE FOLDER LINK]
+- **Walkthrough video:** https://drive.google.com/file/d/1p2JS1V8EZJelY9AJ9jZPkjzXNGRLtCHb/view?usp=sharing
+- **Drive folder:** https://drive.google.com/drive/folders/1oPy6vjxeCGeLYQKIQmszivBXN__Q8JK_?usp=sharing
 
 ## About the walkthrough video
 The video is a silent, captioned 68-second recording of the live app. I scripted it with Playwright, so every step runs against production exactly as shown:
