@@ -11,7 +11,11 @@ let dbPromise: Promise<DB> | null = null;
  * Migrations are applied on first use in both cases.
  */
 export function getDb(): Promise<DB> {
-  dbPromise ??= createDb();
+  // Forget a failed init (e.g. a cold-start network blip) so the next request retries.
+  dbPromise ??= createDb().catch((err) => {
+    dbPromise = null;
+    throw err;
+  });
   return dbPromise;
 }
 
