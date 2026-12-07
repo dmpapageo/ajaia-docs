@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ajaia Docs
 
-## Getting Started
+A lightweight collaborative document editor: create, format, share and import documents.
 
-First, run the development server:
+**Live:** https://ajaia-docs-one-beta.vercel.app
+
+## Test logins
+Sign-in is email-only (mock auth, no password). Use any of the seeded users:
+- alice@example.com
+- bob@example.com
+- carol@example.com
+
+Any other valid email also works and creates a new user.
+
+## Features
+- Rich text: bold, italic, underline, headings H1 to H3, bulleted and numbered lists, undo and redo.
+- Rename inline, autosave with a Saving / Saved / Error indicator, reopen from the dashboard.
+- Upload a file to create a document. **Supported: .txt, .md, .docx, max 4 MB.**
+- Sharing: the owner grants Editor or Viewer access by email and can revoke it. The dashboard separates "My documents" from "Shared with me".
+- Viewers get a read-only editor. Opening a document you have no access to shows "You don't have access" (the same behavior as Google Docs).
+
+## Run locally
+Requires Node 20+ and pnpm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. With no `DATABASE_URL`, the app uses an embedded PGlite database in `./.pglite`. Migrations and seed users run automatically on the first request.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Environment variables (see `.env.example`):
+- `SESSION_SECRET`: required in production, signs the session cookie.
+- `DATABASE_URL`: Postgres connection string (Neon on Vercel). Optional locally.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Checks
+```bash
+pnpm test        # 84 tests (Vitest)
+pnpm typecheck
+pnpm lint
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Docs
+- [ARCHITECTURE.md](ARCHITECTURE.md): stack, data model, key decisions
+- [AI_WORKFLOW.md](AI_WORKFLOW.md): how AI tools were used
+- [SUBMISSION.md](SUBMISSION.md): what works, what's incomplete, what's next
+- `samples/`: example .md and .txt files for trying the upload
