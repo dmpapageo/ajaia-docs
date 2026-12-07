@@ -251,6 +251,9 @@ importers:
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4
+      jszip:
+        specifier: ^3.10.2
+        version: 3.10.2
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
