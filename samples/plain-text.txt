@@ -1,0 +1,4 @@
+Quarterly plan
+
+This plain text file becomes a document.
+Each blank line starts a new paragraph.
