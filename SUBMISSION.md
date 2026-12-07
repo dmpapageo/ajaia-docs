@@ -5,6 +5,18 @@
 - **Walkthrough video:** [VIDEO LINK]
 - **Drive folder:** [DRIVE FOLDER LINK]
 
+## About the walkthrough video
+The video is a silent, captioned 68-second recording of the live app. I scripted it with Playwright, so every step runs against production exactly as shown:
+1. Sign in as Alice, create a document and rename it.
+2. Format it: headings, bold, italic, underline and both list types.
+3. Reload to show that the content persists.
+4. Share it with Bob as Viewer.
+5. Import `samples/meeting-notes.md` as a new document.
+6. Sign in as Bob: the document is under "Shared with me", read-only.
+7. Sign in as Carol, who has no access: the link is blocked.
+
+The two documents from the recording are still in Alice's account, so you can open them directly.
+
 ## What's included
 In the Drive folder:
 - `SUBMISSION.md`: this file
@@ -12,6 +24,7 @@ In the Drive folder:
 - `ARCHITECTURE.md`: architecture note, priorities and tradeoffs
 - `AI_WORKFLOW.md`: AI workflow note
 - `VIDEO_URL.txt`: walkthrough video link
+- `ajaia-docs-demo.mp4`: the walkthrough video (68 s, 0.5 MB)
 
 In the GitHub repo: the full source code, the same four docs, `screenshots/` (dashboard, editor, share dialog, shared view) and `samples/` (a .md and a .txt file for testing the upload).
 
