@@ -5,7 +5,7 @@ import { sanitizeDocumentHtml } from "./sanitize";
 import { ValidationError } from "@/server/errors";
 
 export const SUPPORTED_EXTENSIONS = [".txt", ".md", ".docx"] as const;
-export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 type Extension = (typeof SUPPORTED_EXTENSIONS)[number];
 
