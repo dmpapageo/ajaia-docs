@@ -1,11 +1,23 @@
 # Submission: Ajaia Docs
 
-**Live app:** https://ajaia-docs-one-beta.vercel.app
-**Video:** see VIDEO_URL.txt
+- **Live app:** https://ajaia-docs-one-beta.vercel.app
+- **Source code:** https://github.com/dmpapageo/ajaia-docs
+- **Walkthrough video:** [VIDEO LINK]
+- **Drive folder:** [DRIVE FOLDER LINK]
+
+## What's included
+In the Drive folder:
+- `SUBMISSION.md`: this file
+- `README.md`: local setup, run and test instructions
+- `ARCHITECTURE.md`: architecture note, priorities and tradeoffs
+- `AI_WORKFLOW.md`: AI workflow note
+- `VIDEO_URL.txt`: walkthrough video link
+
+In the GitHub repo: the full source code, the same four docs, `screenshots/` (dashboard, editor, share dialog, shared view) and `samples/` (a .md and a .txt file for testing the upload).
 
 ## Test logins
 Email-only sign-in, no password: alice@example.com, bob@example.com, carol@example.com.
-Suggested path: sign in as Alice, create and format a doc, share it with Bob as Viewer, then sign in as Bob to see it under "Shared with me" in read-only mode.
+Suggested path: sign in as Alice, create and format a doc, share it with Bob as Viewer, then sign in as Bob to see it under "Shared with me" in read-only mode. Carol has no shares, so she sees how an outsider is blocked.
 
 ## What works
 - Create, rename, edit, autosave and reopen documents.
@@ -22,12 +34,10 @@ Suggested path: sign in as Alice, create and format a doc, share it with Bob as 
 - No comments, version history, images or tables.
 - Sharing works with any email and creates that app user. No invite emails are sent.
 
-## What I'd do next
-1. Real auth (magic link or OAuth).
-2. Real-time collaboration (Yjs and the TipTap collaboration extension).
-3. Version history and comments.
-4. Export to Markdown and .docx.
-5. End-to-end tests in CI (Playwright).
+## What I'd build next with another 2-4 hours
+1. Accessibility fixes found in the smoke test: accessible names on dashboard document links, `aria-readonly` on the viewer's editor, and a fully clickable upload input.
+2. Client-side email validation on sign-in, so a typo gets instant feedback instead of a server round trip.
+3. Export to Markdown (the optional stretch).
+4. The browser smoke test as a Playwright suite running in CI.
 
-## Docs
-README.md (setup), ARCHITECTURE.md, AI_WORKFLOW.md.
+Beyond that: real auth, real-time collaboration (Yjs), version history and comments.
